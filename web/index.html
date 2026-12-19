@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ByeIntruder</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top">
+  <span class="wm">Bye<i>Intruder</i></span>
+  <span class="ctx" id="ctx">Finding your network…</span>
+  <span class="grow"></span>
+  <span class="rstat" id="rstat"><span class="dot"></span><span id="rstat-text">Checking your router…</span><button class="link hidden" id="rstat-act"></button></span>
+  <button class="btn primary" id="btn-scan">Scan network</button>
+</header>
+<div class="progress" aria-hidden="true"><span id="progress"></span></div>
+<div class="banner hidden" id="banner" role="status"><span id="banner-text"></span><button class="link" id="banner-act">Router settings</button></div>
+
+<main class="main">
+  <section class="list" id="list">
+    <p class="sum" id="sum">Nothing scanned yet.</p>
+
+    <div class="tabs" role="tablist">
+      <button class="tab on" data-filter="all" role="tab">All <span id="n-all"></span></button>
+      <button class="tab" data-filter="unknown" role="tab">Unknown <span id="n-unknown"></span></button>
+      <button class="tab" data-filter="trusted" role="tab">Mine <span id="n-trusted"></span></button>
+      <span class="grow"></span>
+      <label class="watch"><input type="checkbox" id="watch-toggle"><span class="sw" aria-hidden="true"></span>Watch for new devices</label>
+      <button class="link" id="btn-export">Export</button>
+      <button class="link" id="btn-changepw">Change Wi‑Fi password</button>
+    </div>
+
+    <div id="alerts"></div>
+    <ol class="rows" id="rows"></ol>
+
+    <div class="empty" id="empty">
+      <h2 id="empty-title">Who's on your Wi‑Fi?</h2>
+      <p id="empty-text">ByeIntruder checks every address on your network and lists whatever answers. It takes about 10 seconds and doesn't need your router password.</p>
+      <button class="btn primary" id="empty-scan">Scan network</button>
+    </div>
+  </section>
+
+  <aside class="side">
+    <!-- signal map (default pane) -->
+    <div class="pane" id="pane-map">
+      <h3>Signal map</h3>
+      <p class="note">How far each device is from the Wi‑Fi point it's connected to (your router, or a mesh point if you have one), judged by signal strength. Wi‑Fi can tell distance roughly, never direction.</p>
+      <svg id="map" viewBox="-132 -132 264 264" aria-label="Signal map"></svg>
+      <ul class="legend">
+        <li><i class="k router"></i>Router</li><li><i class="k self"></i>You</li>
+        <li><i class="k trusted"></i>Mine</li><li><i class="k unknown"></i>Unknown</li>
+        <li><i class="k via"></i>On a mesh point</li><li><i class="k nosig"></i>No signal reading</li>
+      </ul>
+      <div class="sel hidden" id="sel" aria-live="polite"></div>
+      <p class="tray" id="tray"></p>
+    </div>
+
+    <!-- router link / settings -->
+    <div class="pane hidden" id="pane-router">
+      <button class="back link" data-pane="map">← Signal map</button>
+      <h3 id="router-title">Router</h3>
+      <p class="note" id="router-intro"></p>
+      <p class="state" id="router-state"></p>
+      <div id="router-fields"></div>
+      <label class="field"><span>Check for new devices every</span>
+        <span class="unit"><input type="number" id="f-watch" min="1" value="5"> minutes</span></label>
+      <p class="msg" id="router-msg"></p>
+      <div class="actions">
+        <button class="link" id="router-skip">Skip for now</button>
+        <span class="grow"></span>
+        <button class="btn" id="router-test">Test login</button>
+        <button class="btn primary" id="router-save">Save</button>
+      </div>
+    </div>
+
+    <!-- change wifi password -->
+    <div class="pane hidden" id="pane-pw">
+      <button class="back link" data-pane="map">← Signal map</button>
+      <h3>Change Wi‑Fi password</h3>
+      <p class="note">If intruders know your current password, this is what actually locks them out. Your own phones and laptops will need the new one too.</p>
+      <label class="field"><span>New password (8 characters or more)</span>
+        <input type="text" id="f-newpw" autocomplete="off" spellcheck="false"></label>
+      <p class="msg" id="pw-msg"></p>
+      <div class="actions"><span class="grow"></span><button class="btn danger" id="pw-go">Change password</button></div>
+    </div>
+
+    <!-- manual steps / results -->
+    <div class="pane hidden" id="pane-steps">
+      <button class="back link" data-pane="map">← Signal map</button>
+      <h3 id="steps-title">Kick out</h3>
+      <p class="mono who" id="steps-who"></p>
+      <p class="state" id="steps-why"></p>
+      <ol class="steps" id="steps"></ol>
+      <div class="actions" id="steps-actions"></div>
+    </div>
+  </aside>
+</main>
+
+<div class="toasts" id="toasts" aria-live="polite"></div>
+<script src="app.js"></script>
+</body>
+</html>

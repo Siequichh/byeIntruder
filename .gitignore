@@ -1,0 +1,25 @@
+# --- Python ---
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# --- PyInstaller output ---
+build/
+dist/
+*.spec
+
+# --- Editors / OS ---
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# --- Personal notes, never published ---
+PUBLICAR.md
+*.local.md
+
+# User data (config, trusted list, history) lives in %APPDATA%/ByeIntruder,
+# never in the repo. The router password lives in Windows Credential Manager.

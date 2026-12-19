@@ -1,0 +1,6 @@
+pywebview>=5.0
+requests>=2.31
+keyring>=24.0
+openpyxl>=3.1
+mac-vendor-lookup>=0.1.12
+windows-toasts>=1.1.1 ; sys_platform == "win32"

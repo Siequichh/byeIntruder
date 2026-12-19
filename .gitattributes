@@ -1,0 +1,6 @@
+# Same line endings for every contributor (Windows, macOS, Linux)
+* text=auto eol=lf
+*.ps1 text eol=crlf
+*.png binary
+*.woff2 binary
+*.exe binary

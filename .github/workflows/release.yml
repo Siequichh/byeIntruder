@@ -1,0 +1,26 @@
+name: release
+
+# Push a tag like v1.0.0 and this builds ByeIntruder.exe and attaches it to a GitHub Release.
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  build-exe:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -r requirements-dev.txt
+      - run: python -m pytest -q
+      - name: Build one-file exe
+        run: pyinstaller --noconfirm --windowed --onefile --name ByeIntruder --add-data "web;web" --collect-submodules keyring backend.py
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: dist/ByeIntruder.exe
+          generate_release_notes: true
